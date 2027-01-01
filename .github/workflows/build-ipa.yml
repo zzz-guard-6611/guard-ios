@@ -1,0 +1,15 @@
+name：Build
+on：push
+jobs：
+  b:
+    runs-on：macos-14
+    steps：
+  -uses：actions/checkout@v4
+  -run：brew install xcodegen
+  -run：xcodegen generate
+  -run：xcodebuild-scheme Guard -sdk iPhoneos -configuration release -derivedDatapath b CODE__SIGNNG_ALLOWED=NO bulid
+  -run:mkdir Payload && cp -r b/Bulid/products/release-iphoneos/*.app Payload/ && zip -r Guard.ipa Payload
+  -uses:action/upload-artifact@v4 
+  with:
+  name:ipa
+  path:Guard.ipa
