@@ -1,0 +1,57 @@
+name: GuardApp
+options:
+  bundleIdPrefix: com.memmate
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "6.1"
+    CURRENT_PROJECT_VERSION: "87"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+
+targets:
+  GuardApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.memmate.guard
+        PRODUCT_NAME: GuardApp
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: 安全卫士
+        CFBundleShortVersionString: "6.1"
+        CFBundleVersion: "87"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSBluetoothAlwaysUsageDescription: 用于读取本机蓝牙开关状态
+        NSLocalNetworkUsageDescription: 用于检测网络连通性与延迟
+
+schemes:
+  GuardApp:
+    build:
+      targets:
+        GuardApp: all
+    run:
+      config: Debug
+    archive:
+      config: Release
